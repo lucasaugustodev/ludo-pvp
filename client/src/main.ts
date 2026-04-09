@@ -1,5 +1,6 @@
 import { app } from './app';
 import { navigation } from './utils/navigation';
+import { LobbyScreen } from './screens/LobbyScreen';
 
 function resize() {
   const w = window.innerWidth;
@@ -12,9 +13,7 @@ async function init() {
   document.body.appendChild(app.view as HTMLCanvasElement);
   resize();
   window.addEventListener('resize', resize);
-
-  // Will show LobbyScreen once it's created in Task 9
-  console.log('[Ludo] Client initialized');
+  await navigation.showScreen(LobbyScreen);
 }
 
 init();
